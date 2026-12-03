@@ -9,10 +9,20 @@ for arg in "$@"; do
     break
   fi
 done
+
 cloud_flag=false
 for arg in "$@"; do
   if [ "$arg" = "-cl" ]; then
     cloud_flag=true
+    no_flag=false
+    break
+  fi
+done
+
+pc_flag=false
+for arg in "$@"; do
+  if [ "$arg" = "-pc"]; then
+    pc_flag=true
     no_flag=false
     break
   fi
