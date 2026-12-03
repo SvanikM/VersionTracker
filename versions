@@ -21,7 +21,7 @@ done
 
 pc_flag=false
 for arg in "$@"; do
-  if [ "$arg" = "-pc"]; then
+  if [ "$arg" = "-pc" ]; then
     pc_flag=true
     no_flag=false
     break
@@ -84,6 +84,18 @@ if [ "$cloud_flag" = true ]; then
   fi
   echo "_______________________________________________________________________________________________________________"
 fi
+
+if [ "$pc_flag" = true ]; then
+  hbrewvers=$(brew --version)
+  echo "Homebrew Version:"
+  if [[ $? != 0 ]]; then
+    echo "Not Installed"
+  else
+    echo "$hbrewvers"
+  fi
+  echo "--------------------------------------------------------------------------------------------------------------------"
+fi
+
 ##general case for literally everything
 if [ "$no_flag" = true ]; then
   pyvers=$(python3 --version)
